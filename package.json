@@ -53,5 +53,46 @@
     "*.{json,md,yaml,yml}": [
       "prettier --write"
     ]
+  },
+  "pnpm": {
+    "overrides": {
+      "@auth/core": "0.41.3",
+      "@fastify/busboy": "3.2.2",
+      "@grpc/grpc-js": "1.14.6",
+      "@xmldom/xmldom": "0.9.12",
+      "axios": "1.22.0",
+      "brace-expansion@1": "1.1.21",
+      "brace-expansion@2": "2.1.7",
+      "brace-expansion@5": "5.0.12",
+      "browserslist": "4.28.7",
+      "cross-spawn": "7.1.1",
+      "dompurify": "3.5.0",
+      "fast-uri": "3.1.9",
+      "fast-xml-parser": "5.12.1",
+      "follow-redirects": "1.16.2",
+      "form-data@2": "2.5.6",
+      "form-data@4": "4.0.6",
+      "handlebars": "4.7.10",
+      "immutable": "4.3.9",
+      "js-yaml": "4.3.3",
+      "lodash-es": "4.18.0",
+      "minimatch@3": "3.1.4",
+      "nanoid@3": "3.3.18",
+      "nanoid@4": "5.1.16",
+      "node-forge": "1.5.0",
+      "postcss": "8.5.23",
+      "protobufjs": "7.6.6",
+      "rollup@3": "3.30.0",
+      "sharp@<0.35": "0.35.5",
+      "shell-quote": "1.11.0",
+      "source-map-js": "1.2.2",
+      "tar@<8": "7.5.24",
+      "tinypool@<3": "2.1.2",
+      "tmp": "0.2.7",
+      "websocket-driver": "0.8.3",
+      "ws@7": "7.5.16",
+      "ws@8": "8.23.4",
+      "zod": "4.6.7"
+    }
   }
 }
