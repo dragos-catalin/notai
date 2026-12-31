@@ -76,10 +76,21 @@ const onDisk = readdirSync(migrationsDir)
   .filter((f) => f.endsWith('.sql'))
   .sort();
 
+const sha256 = (s) => createHash('sha256').update(s).digest('hex');
+
+// The same migration can be checked out with LF or CRLF depending on the
+// checkout's eol settings (`core.autocrlf`), while the database recorded
+// whichever byte form was applied. Compare against every equivalent EOL
+// form so a fresh checkout cannot report applied migrations as pending.
+const eolEquivalentHashes = (sql) => {
+  const lf = sql.replace(/\r\n/g, '\n');
+  return [...new Set([sql, lf, lf.replace(/\n/g, '\r\n')])].map(sha256);
+};
+
 const onDiskHashes = new Map(
   onDisk.map((f) => {
     const sql = readFileSync(join(migrationsDir, f), 'utf8');
-    return [f, createHash('sha256').update(sql).digest('hex')];
+    return [f, eolEquivalentHashes(sql)];
   }),
 );
 
@@ -107,8 +118,8 @@ try {
 await sql.end();
 
 const pending = [];
-for (const [file, hash] of onDiskHashes) {
-  if (!appliedHashes.has(hash)) pending.push(file);
+for (const [file, hashes] of onDiskHashes) {
+  if (!hashes.some((h) => appliedHashes.has(h))) pending.push(file);
 }
 
 if (pending.length === 0) {
